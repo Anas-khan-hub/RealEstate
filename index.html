@@ -63,12 +63,11 @@ html:not(.dark) .btn.on{color:#fff}
 <label class="gcity">City <select id="citySel" aria-label="City"></select></label><div class="asof">As of 11 Dec 2026</div>
 <button class="btn" id="langBtn" aria-label="Switch language">ع</button><button class="btn" id="themeBtn" aria-label="Switch theme">Dark</button>
 </div>
-<div class="tick" aria-label="Headline indicators"><div id="ticker"></div></div>
 </header>
 
 <style>
 .shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 90px)}
-.side{border-right:1px solid var(--line);background:var(--bg);padding:10px 0;position:sticky;top:90px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}
+.side{border-right:1px solid var(--line);background:var(--bg);padding:10px 0;position:sticky;top:58px;align-self:start;max-height:calc(100vh - 58px);overflow:auto}
 .side a{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:7px 14px;color:var(--ink);text-decoration:none;font-size:13px;border-left:3px solid transparent}
 .side a b{font:600 12px "IBM Plex Mono";color:var(--acc)}
 .side a:hover{background:var(--pan)}.side a[aria-current]{background:var(--p1);border-left-color:var(--acc)}
@@ -375,7 +374,7 @@ MODS.push(['METH','meth','Methodology']);{const NM={HOME:'Home',CITY:'Compare ci
 /* ---------- ticker ---------- */
 const TK=[['REPI KSA','+1.2% YoY','GASTAT Q3 2026','repi'],['REPI Riyadh','+4.6% YoY','GASTAT Q3 2026','repiR'],['Riyadh deeds','10,897','REGA Q1 2026','rei'],['Deed value Riyadh','SAR 14.8 bn','REGA Q1 2026','rei'],['New mortgages','SAR 4.61 bn','SAMA Oct 2026','mtgOct'],['SAIBOR 3M','≈5.2%','2026 YTD avg, Al Jazira Capital May 2026','ajc'],['Tadawul REIT idx','2,930','Investing.com Aug 2026','reitidx'],['Riyadh rent freeze','ACTIVE to Sep 2030','REGA, 25 Sep 2025','regafz'],['Jeddah deeds','7,685','REGA Q1 2026','rei'],['Makkah hotel occ.','73%','STR Jan–May 2026','cmh'],['Grade A occupancy Riyadh','98%','Savills Q3 2026','sav3'],['CPI','+1.7% YoY','GASTAT Oct 2026','cpi']];
 const tk=TK.map(t=>`<a href="${S[t[3]][1]}" target="_blank" rel="noopener"><b>${t[0]}</b>${t[1]}<em>${t[2]}</em></a>`).join('');
-$('#ticker').innerHTML=tk+tk;
+
 
 /* ---------- chart helpers ---------- */
 const obs=[];
