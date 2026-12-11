@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aqar Terminal</title>
-<meta name="description" content="An institutional market-intelligence terminal for Saudi real estate in the style of Bloomberg or FactSet, focused on Riyadh. Analysts search function codes to reach transactions and comps, rents and the Riyadh rent freeze, land and supply pipeline, construction costs, listed REITs, financing, sector data, legal and tax rules, macro, paid data vendors, asset due diligence, a deal underwriting workspace and a directory of official sources. Dark terminal theme with amber accents, dense tables, charts and a source line under every figure.">
+<meta name="description" content="Free market intelligence for Saudi real estate: prices, rents, deals and districts for 18 cities from Ministry of Justice and REGA records, plus tools to find comparable sales, estimate value and write an investment memo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,54 @@ html:not(.dark) .btn.on{color:#fff}
 .tick a em{font-style:normal;color:var(--mut);margin-left:6px}
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:860px){.menu{display:inline-block}.asof{display:none}.cmd{order:5;max-width:none;flex-basis:100%}}
+</style>
+<style>
+/* landing */
+body.landing .shell{grid-template-columns:minmax(0,1fr)}
+body.landing .side{position:fixed;inset:0 auto 0 0;width:270px;top:0;max-height:none;height:100%;z-index:40;display:none;box-shadow:0 0 0 100vmax rgba(20,20,40,.35)}
+body.landing .side.open{display:block}
+body.landing .menu{display:inline-block}
+body.landing main{padding:0 0 40px}
+.menu::before{content:"☰ "}
+.hero{position:relative;min-height:440px;display:flex;align-items:flex-start;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 70%,transparent) 0%,color-mix(in srgb,var(--bg) 35%,transparent) 38%,transparent 58%);pointer-events:none}
+.s-a{stop-color:var(--p1)}.s-b{stop-color:var(--p3)}.t-a{stop-color:var(--c1)}.t-b{stop-color:var(--acc2)}
+.sun{fill:#fff;opacity:.55}html.dark .sun{fill:var(--p6);opacity:.5}
+.far{fill:var(--p4);opacity:.9}.mid{fill:var(--m2);opacity:.75}.br{fill:var(--p6)}.ball{fill:#f2c879}
+.dune2{fill:var(--p6)}.dune{fill:var(--bg)}.palm path{fill:none;stroke:var(--m3);stroke-width:3;stroke-linecap:round}
+.hero-in{position:relative;z-index:1;max-width:640px;padding:56px clamp(18px,5vw,64px) 150px}
+.eyebrow{font:500 12px "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.hero h1{font:600 clamp(30px,4.6vw,52px)/1.08 "IBM Plex Sans";letter-spacing:-.02em;margin:0 0 14px;color:var(--ink)}
+.lede{font-size:clamp(15px,1.4vw,18px);line-height:1.55;color:var(--mut);margin:0 0 22px;max-width:520px}
+.hsearch{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:520px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--pan) 88%,transparent);backdrop-filter:blur(6px);font:inherit;font-size:15px;color:var(--mut);cursor:pointer;box-shadow:0 8px 30px rgba(60,50,140,.10)}
+.hsearch kbd{font:12px "IBM Plex Mono";border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.hbtn{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.hbtn .btn{padding:10px 18px;border-radius:12px;font-size:14px;text-decoration:none}
+.lstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:26px clamp(18px,5vw,64px) 6px;margin-top:-6px}
+.lstats .k{background:var(--pan);border:1px solid var(--line);box-shadow:0 4px 18px rgba(60,50,140,.05)}
+.lstats .k .v{font-size:clamp(20px,2vw,26px)}
+.lsec{padding:30px clamp(18px,5vw,64px) 0}
+.lsec h2{font:600 22px "IBM Plex Sans";letter-spacing:-.01em;margin:0 0 14px}
+.acards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.acard{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:3px;padding:18px;border-radius:16px;background:var(--pan);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.acard:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(60,50,140,.10)}
+.acard svg{grid-row:1/3;width:44px;height:44px;padding:10px;border-radius:12px;background:var(--p1);fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.acard:nth-child(2) svg{background:var(--p2)}.acard:nth-child(3) svg{background:var(--p4)}.acard:nth-child(4) svg{background:var(--p3)}.acard:nth-child(5) svg{background:var(--p6)}.acard:nth-child(6) svg{background:var(--p5)}
+.acard b{font-size:15px;font-weight:600}.acard span{font-size:13px;color:var(--mut);line-height:1.45}
+.ccards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ccard{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--pan);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.ccard:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(60,50,140,.10)}
+.ccard svg{width:100%;height:96px;background:linear-gradient(180deg,var(--p1),var(--p3))}
+.ccard:nth-child(2n) svg{background:linear-gradient(180deg,var(--p4),var(--p2))}
+.ccard .m1{fill:var(--m3)}.ccard .m2{fill:var(--m2)}.ccard .m3{fill:var(--p6);stroke:var(--m3);stroke-width:1}.ccard .ln{fill:none;stroke:var(--m3);stroke-width:3;stroke-linecap:round}
+.ccard div{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.ccard b{font-size:15px}.ccard .ar{font-size:12px;color:var(--mut)}.ccard em{font-style:normal;font-size:12px;color:var(--mut);margin-top:4px}
+.ccard i{font-style:normal;font-weight:600}.ccard i.up{color:var(--pos)}.ccard i.dn{color:var(--neg)}
+.lmore{margin:14px 0 4px;font-size:14px}.lmore a{text-decoration:none;font-weight:500}
+.lnew{margin:30px clamp(18px,5vw,64px) 0;padding:16px 18px;border-radius:14px;background:var(--p2);font-size:14px}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer}
+@media(max-width:1000px){.ccards{grid-template-columns:repeat(3,minmax(0,1fr))}.acards{grid-template-columns:repeat(2,minmax(0,1fr))}.lstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{min-height:0;flex-direction:column;background:linear-gradient(180deg,var(--p1),var(--p3))}.hero::after{display:none}.hero .sky{position:relative;order:2;height:190px;margin-top:-10px}.hero-in{padding:30px 18px 6px}.acards{grid-template-columns:minmax(0,1fr)}.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}.lstats{gap:10px}}
 </style>
 <header class="top">
 <div class="bar">
@@ -368,8 +416,8 @@ const PAIDV=[['Bloomberg Terminal','Comps, sukuk, funds, news','Global; Saudi eq
 const REPORTS=[['Riyadh Office Market Report Q3 2026','Savills','Q3 2026','https://www.savills.co.uk/research_articles/229130/396037-0'],['Saudi Arabia Real Estate Market Review Q2 2026','CBRE','Q2 2026','https://www.cbre.com/insights/figures/saudi-arabia-real-estate-market-review-q2-2026'],['KSA Industrial Market Dynamics Q2 2026','JLL','Q2 2026','https://www.jll.com/en-sa/insights/market-dynamics/ksa-industrial'],['KSA Office Market Dynamics Q1 2026','JLL','Q1 2026','https://www.jll.com/en-sa/insights/market-dynamics/ksa-office'],['Destination Saudi 2026','Knight Frank','2026','https://content.knightfrank.com/research/3086/documents/en/destination-saudi-the-story-behind-the-numbers-2026-12753.pdf'],['Saudi Arabia Hospitality and Tourism Snapshot','Cavendish Maxwell','Jun 2026','https://cavendishmaxwell.com/resources/uploads/2026/06/Saudi-Arabia-Hospitality-and-Tourism-Snapshot.pdf'],['KSA REITs landscape','Al Jazira Capital','May 2026','https://www.aljaziracapital.com.sa/media/jz4h5jq1/ksa-reits-sector-report_-may-2026-en.pdf'],['Global Construction Market Intelligence 2026','Turner & Townsend','2026','https://publications.turnerandtownsend.com/global-construction-market-intelligence-2026/market-conditions']];
 
 /* ---------- modules ---------- */
-const MODS=[['HOME','home','Home'],['CITY','city','City comparison'],['MAP','map','District map'],['TXN','txn','Transactions & prices'],['RENT','rent','Rents & leases'],['LAND','land','Land & pipeline'],['COST','cost','Construction costs'],['LIST','list','Listed market'],['FIN','fin','Financing'],['SECT','sect','Sectors'],['LAW','law','Legal, tax & valuation'],['MACRO','macro','Macro'],['PAID','paid','Paid terminals'],['DD','dd','Asset diligence'],['DEAL','deal','Deal workspace'],['COMPS','comps','Comps builder'],['VAL','val','Valuation toolkit'],['MEMO','memo','IC memo'],['FUND','fund','Fund-manager views'],['FLOW','flow','Deal & capital flow'],['SUPPLY','supply','Supply vs demand'],['DEV','dev','Developer scorecards'],['WATCH','watch','Watchlist & alerts'],['SRC','src','Source directory']];
-MODS.push(['METH','meth','Methodology']);{const NM={HOME:'Home',CITY:'Compare cities',MAP:'District map',TXN:'Sales & prices',RENT:'Rents',LAND:'Land & new projects',COST:'Building costs',LIST:'Listed funds & developers',FIN:'Borrowing & rates',SECT:'Property types',LAW:'Rules, taxes & fees',MACRO:'Economy',PAID:'Paid data services',DD:'Pre-purchase checklist',DEAL:'Project profitability',COMPS:'Find similar sales',VAL:'Estimate value',MEMO:'Investment memo',FUND:'Portfolio tools',FLOW:'Who is investing',SUPPLY:'Oversupply check',DEV:'Developer profiles',WATCH:'Watchlist',METH:'How the numbers are made',SRC:'Data sources'};MODS.forEach(m=>{if(NM[m[0]])m[2]=NM[m[0]]})}MODS.push(MODS.splice(MODS.findIndex(m=>m[0]==='SRC'),1)[0]);$('#side').innerHTML=MODS.map(([c,h,n],i)=>(i===0?'<h6>Market data</h6>':c==='DD'?'<h6>Deal tools</h6>':c==='SRC'?'<h6>Reference</h6>':'')+`<a href="#${h}"><b>${c}</b><span>${n}</span></a>`).join('');
+const MODS=[['HOME','home','Home'],['OVER','overview','Market overview'],['CITY','city','City comparison'],['MAP','map','District map'],['TXN','txn','Transactions & prices'],['RENT','rent','Rents & leases'],['LAND','land','Land & pipeline'],['COST','cost','Construction costs'],['LIST','list','Listed market'],['FIN','fin','Financing'],['SECT','sect','Sectors'],['LAW','law','Legal, tax & valuation'],['MACRO','macro','Macro'],['PAID','paid','Paid terminals'],['DD','dd','Asset diligence'],['DEAL','deal','Deal workspace'],['COMPS','comps','Comps builder'],['VAL','val','Valuation toolkit'],['MEMO','memo','IC memo'],['FUND','fund','Fund-manager views'],['FLOW','flow','Deal & capital flow'],['SUPPLY','supply','Supply vs demand'],['DEV','dev','Developer scorecards'],['WATCH','watch','Watchlist & alerts'],['SRC','src','Source directory']];
+MODS.push(['METH','meth','Methodology']);{const NM={HOME:'Home',OVER:'Market overview',CITY:'Compare cities',MAP:'District map',TXN:'Sales & prices',RENT:'Rents',LAND:'Land & new projects',COST:'Building costs',LIST:'Listed funds & developers',FIN:'Borrowing & rates',SECT:'Property types',LAW:'Rules, taxes & fees',MACRO:'Economy',PAID:'Paid data services',DD:'Pre-purchase checklist',DEAL:'Project profitability',COMPS:'Find similar sales',VAL:'Estimate value',MEMO:'Investment memo',FUND:'Portfolio tools',FLOW:'Who is investing',SUPPLY:'Oversupply check',DEV:'Developer profiles',WATCH:'Watchlist',METH:'How the numbers are made',SRC:'Data sources'};MODS.forEach(m=>{if(NM[m[0]])m[2]=NM[m[0]]})}MODS.push(MODS.splice(MODS.findIndex(m=>m[0]==='SRC'),1)[0]);$('#side').innerHTML=MODS.map(([c,h,n],i)=>(i===0?'<h6>Market data</h6>':c==='DD'?'<h6>Deal tools</h6>':c==='SRC'?'<h6>Reference</h6>':'')+`<a href="#${h}"><b>${c}</b><span>${n}</span></a>`).join('');
 
 /* ---------- ticker ---------- */
 const TK=[['REPI KSA','+1.2% YoY','GASTAT Q3 2026','repi'],['REPI Riyadh','+4.6% YoY','GASTAT Q3 2026','repiR'],['Riyadh deeds','10,897','REGA Q1 2026','rei'],['Deed value Riyadh','SAR 14.8 bn','REGA Q1 2026','rei'],['New mortgages','SAR 4.61 bn','SAMA Oct 2026','mtgOct'],['SAIBOR 3M','≈5.2%','2026 YTD avg, Al Jazira Capital May 2026','ajc'],['Tadawul REIT idx','2,930','Investing.com Aug 2026','reitidx'],['Riyadh rent freeze','ACTIVE to Sep 2030','REGA, 25 Sep 2025','regafz'],['Jeddah deeds','7,685','REGA Q1 2026','rei'],['Makkah hotel occ.','73%','STR Jan–May 2026','cmh'],['Grade A occupancy Riyadh','98%','Savills Q3 2026','sav3'],['CPI','+1.7% YoY','GASTAT Oct 2026','cpi']];
@@ -457,17 +505,62 @@ const CPROF={Riyadh:[['Grade A office occupancy','98%','sav3','Q3 2026'],['Hotel
  Khobar:[['Hotel occupancy (Jan–May)','54%, ADR SAR 395','cmh','2026'],['Warehouse rent (DMA)','SAR 231 /sqm','kfi2','H1 2025']]};
 
 /* HOME */
-R.home=()=>{const L=D.cities.map(c=>{const a=rqq(c,'2026Q1'),b=rqq(c,'2025Q1');return [c.name,a?.[1],pct(a?.[1],b?.[1]),a?.[2],typ(c,'2026Q1','Apartment')?.[3],pct(typ(c,'2026Q1','Apartment')?.[3],typ(c,'2025Q1','Apartment')?.[3]),rnt(c,'2026Q1','Apartment')?.[3]]});
+R.overview=()=>{const L=D.cities.map(c=>{const a=rqq(c,'2026Q1'),b=rqq(c,'2025Q1');return [c.name,a?.[1],pct(a?.[1],b?.[1]),a?.[2],typ(c,'2026Q1','Apartment')?.[3],pct(typ(c,'2026Q1','Apartment')?.[3],typ(c,'2025Q1','Apartment')?.[3]),rnt(c,'2026Q1','Apartment')?.[3]]});
  const tot=L.reduce((s,r)=>s+(r[1]||0),0),tot0=D.cities.reduce((s,c)=>s+(rqq(c,'2025Q1')?.[1]||0),0);
  const top=D.deals.filter(x=>x[1]===CITY).slice(0,8);
- return `<div class="crumb">HOME</div><div class="mh"><div><h1>Deal volumes fell in every major Saudi city; apartment prices still rose in Jeddah, Makkah and Madinah</h1><p>Recorded deeds across the 18 largest cities fell from ${f0(tot0)} in Q1 2025 to ${f0(tot)} in Q1 2026 (${pct(tot,tot0).toFixed(0)}%), with Riyadh down most at −68% after the 2025 reforms. GASTAT’s national price index was still up 1.2% in Q3 2026, and Riyadh Region up 4.6%.</p></div></div>
- ${store.get('aq-welcome',0)?'':`<div class="welcome" id="wel"><div><b>Welcome to Aqar Terminal.</b><div class="mut">Market data for 18 Saudi cities, plus tools for comps, valuation, underwriting and IC memos. Press / to search anything.</div></div><div class="acts"><a class="btn" href="#city">Compare cities</a><a class="btn" href="#comps">Build comps</a><a class="btn" href="#deal">Underwrite a deal</a><button class="btn" id="wel-t">Take the tour</button><button class="btn" id="wel-x">Dismiss</button></div></div>`}<div class="kpis">${K('Deeds, 18 cities, Q1 2026',f0(tot),fp(pct(tot,tot0))+' YoY','rei','Q1 2026')}${K(T('REPI')+' KSA','+1.2% YoY','Residential +2.3%','repi','Q3 2026')}${K('REPI Riyadh Region','+4.6% YoY','','repiR','Q3 2026')}${K('3M '+T('SAIBOR'),'≈5.2%','2026 YTD average','ajc','May 2026')}${K('REIT dividend yield','≈7.3%','~10% discount to '+T('NAV'),'reitmei','Apr 2026')}${K('New bank mortgages','SAR 4.61 bn','Oct 2026','mtgOct','Oct 2026')}</div>
+ return `<div class="crumb"><a href="#home">HOME</a> › MARKET OVERVIEW</div><div class="mh"><div><h1>Deal volumes fell in every major Saudi city; apartment prices still rose in Jeddah, Makkah and Madinah</h1><p>Recorded deeds across the 18 largest cities fell from ${f0(tot0)} in Q1 2025 to ${f0(tot)} in Q1 2026 (${pct(tot,tot0).toFixed(0)}%), with Riyadh down most at −68% after the 2025 reforms. GASTAT’s national price index was still up 1.2% in Q3 2026, and Riyadh Region up 4.6%.</p></div></div>
+ <div class="kpis">${K('Deeds, 18 cities, Q1 2026',f0(tot),fp(pct(tot,tot0))+' YoY','rei','Q1 2026')}${K(T('REPI')+' KSA','+1.2% YoY','Residential +2.3%','repi','Q3 2026')}${K('REPI Riyadh Region','+4.6% YoY','','repiR','Q3 2026')}${K('3M '+T('SAIBOR'),'≈5.2%','2026 YTD average','ajc','May 2026')}${K('REIT dividend yield','≈7.3%','~10% discount to '+T('NAV'),'reitmei','Apr 2026')}${K('New bank mortgages','SAR 4.61 bn','Oct 2026','mtgOct','Oct 2026')}</div>
  <div class="grid">
  ${P('Major cities at a glance, Q1 2026',`<div class="tw"><table><thead><tr><th>City</th><th class="n">Deeds</th><th class="n">YoY</th><th class="n">Value SAR</th><th class="n">Apt SAR/sqm</th><th class="n">YoY</th><th class="n">Apt rent /sqm/yr</th></tr></thead><tbody>${L.map(r=>`<tr><td><a href="#txn" data-city="${esc(r[0])}">${esc(r[0])}</a></td><td class="n">${f0(r[1])}</td><td class="n">${fp(r[2])}</td><td class="n">${fM(r[3])}</td><td class="n">${f0(r[4])}</td><td class="n">${fp(r[5])}</td><td class="n">${f0(r[6])}</td></tr>`).join('')}</tbody></table></div>`+cite('rei','Q1 2026','REGA sales and rental indicators by city'),{c:'c8'})}
  ${P('How the pros combine it',`<p style="margin:0 0 8px">Banks and PE firms build a Saudi case from several layers, because no single source covers everything:</p><div class="kv"><span>Sales comps</span><b><a href="#txn">REGA / MoJ, cleaned</a></b><span>Rents and cap rates</span><b><a href="#list">REIT valuation reports</a></b><span>Supply</span><b><a href="#land">MEED + Balady permits</a></b><span>Narrative</span><b><a href="#paid">Broker reports, IPO studies</a></b><span>Financing</span><b><a href="#fin">SAMA, SAIBOR</a></b></div>`,{c:'c4'})}
  ${P('Latest regulatory changes',`<div class="tl">${[['22 Jan 2026','Non-Saudi ownership system in force','law'],['25 Sep 2025','Riyadh five-year rent freeze','rent'],['11 Sep 2025','Tawazoun capped-price land platform','land'],['Apr 2025','White Land Tax raised to up to 10%','land']].map(e=>`<div class="ev"><time>${e[0]}</time><h3><a href="#${e[2]}">${e[1]}</a></h3></div>`).join('')}</div>`,{c:'c4'})}
  ${P(`Largest recorded deals in ${esc(CITY)}, Q4 2025 – Q1 2026`,table('t-home',[{l:'Date'},{l:'District'},{l:'Use'},{l:'Value SAR',n:1,f:f0},{l:'Area sqm',n:1,f:f0},{l:'SAR/sqm',n:1,f:f0}],top.map(x=>[x[0],x[2],UL[x[4]],x[5],x[6],x[7]>1?null:x[5]/x[6]]),{search:false})+cite('gh','Q1 2026','MoJ records; raw, uncleaned'),{c:'c8'})}
  </div>`};
+
+/* LANDING */
+const SKY=`<svg class="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-a"/><stop offset="1" class="s-b"/></linearGradient>
+<linearGradient id="twg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="t-a"/><stop offset="1" class="t-b"/></linearGradient></defs>
+<rect width="1200" height="420" fill="url(#skg)"/>
+<circle cx="1110" cy="110" r="58" class="sun"/>
+<g class="far">
+<rect x="520" y="260" width="30" height="140" rx="2"/><rect x="556" y="235" width="24" height="165" rx="2"/><rect x="586" y="275" width="40" height="125" rx="2"/>
+<rect x="1030" y="250" width="30" height="150" rx="2"/><rect x="1066" y="275" width="44" height="125" rx="2"/><rect x="1116" y="235" width="26" height="165" rx="2"/>
+</g>
+<g class="mid">
+<path d="M640 400V180l24-32 24 32v220z"/><path d="M700 400V205l19-28 19 28v195z"/><path d="M1060 400V160q22-28 44 0v240z"/>
+</g>
+<g class="kc" transform="translate(420 0)"><path d="M486 400L493 196Q497 128 508 72Q530 300 552 72Q563 128 567 196L574 400Z" fill="url(#twg)"/><rect x="514" y="104" width="32" height="6" rx="2" class="br"/></g>
+<g class="fs" transform="translate(420 0)"><path d="M352 400L366 168L374 160L382 168L396 400Z" fill="url(#twg)"/><circle cx="374" cy="186" r="12" class="ball"/><rect x="372.5" y="98" width="3" height="64" class="br"/></g>
+<path class="dune2" d="M0 372Q180 340 360 366T760 360T1200 352V420H0Z"/>
+<path class="dune" d="M0 392Q240 370 480 392T960 386T1200 388V420H0Z"/>
+<g class="palm"><path d="M120 396v-40" /><path d="M120 356q-18-6-30 4M120 356q18-6 30 4M120 356q-10-14-26-14M120 356q10-14 26-14"/><path d="M1130 396v-34"/><path d="M1130 362q-16-5-26 4M1130 362q16-5 26 4M1130 362q-9-12-22-12M1130 362q9-12 22-12"/></g>
+</svg>`;
+const MINI={
+Riyadh:`<path d="M44 110L47 52Q49 34 52 20Q60 80 68 20Q71 34 73 52L76 110Z" class="m1"/><rect x="54" y="28" width="12" height="3" class="m3"/><path d="M84 110l4-56 3-3 3 3 4 56z" class="m2"/><circle cx="91" cy="64" r="4" class="m3"/>`,
+Jeddah:`<path d="M57 100Q59 40 60 14Q61 40 63 100Z" class="m1"/><circle cx="60" cy="14" r="6" class="m2"/><circle cx="52" cy="22" r="4" class="m2"/><circle cx="68" cy="22" r="4" class="m2"/><circle cx="46" cy="32" r="3" class="m2"/><circle cx="74" cy="32" r="3" class="m2"/><path d="M10 100q25-8 50 0t50 0V120H10z" class="m3"/>`,
+Makkah:`<rect x="48" y="40" width="24" height="70" class="m1"/><rect x="54" y="22" width="12" height="20" class="m2"/><rect x="58" y="8" width="4" height="16" class="m3"/><circle cx="60" cy="30" r="5" class="m3"/><rect x="28" y="72" width="16" height="38" class="m2"/><rect x="76" y="66" width="16" height="44" class="m2"/>`,
+Madinah:`<path d="M14 110V80a10 10 0 0 1 20 0V110zM38 110V80a10 10 0 0 1 20 0V110zM62 110V80a10 10 0 0 1 20 0V110z" class="m1"/><rect x="10" y="66" width="76" height="6" rx="2" class="m2"/><path d="M98 110V60" class="ln"/><path d="M98 60q-12-4-20 4M98 60q12-4 20 4M98 60q-6-10-16-10M98 60q6-10 16-10" class="ln"/>`,
+Dammam:`<rect x="30" y="50" width="18" height="60" class="m2"/><rect x="52" y="34" width="22" height="76" class="m1"/><rect x="78" y="58" width="16" height="52" class="m2"/><path d="M10 104q25-8 50 0t50 0V120H10z" class="m3"/>`,
+Khobar:`<rect x="57" y="50" width="6" height="58" class="m2"/><circle cx="60" cy="40" r="16" class="m1"/><path d="M60 24v-14" class="ln"/><path d="M10 104q25-8 50 0t50 0V120H10z" class="m3"/>`};
+const ICO={
+txn:'<path d="M4 18l5-6 4 3 7-9" /><path d="M15 6h5v5"/>',
+rent:'<path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/>',
+map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+comps:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+val:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>',
+memo:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>'};
+R.home=()=>{const tot=D.cities.reduce((s,c)=>s+(rqq(c,'2026Q1')?.[1]||0),0),tot0=D.cities.reduce((s,c)=>s+(rqq(c,'2025Q1')?.[1]||0),0);
+ const acts=[['txn','Prices & sales','What homes and land sell for, by city and district'],['rent','Rents','What tenants pay per square metre, and how it is moving'],['map','District map','See prices and growth across a city at a glance'],['comps','Find similar sales','Pick your site and pull the closest recorded sales'],['val','Estimate value','Turn comparable sales into a value range'],['memo','Investment memo','A one-page PDF for your committee']];
+ const cs=['Riyadh','Jeddah','Makkah','Madinah','Dammam','Khobar'].map(n=>D.cities.find(c=>c.name===n)).filter(Boolean);
+ return `<section class="hero">${SKY}<div class="hero-in"><p class="eyebrow">Free market intelligence · 18 Saudi cities</p><h1>Saudi real estate, in one place.</h1><p class="lede">Prices, rents, deals and districts from official Ministry of Justice and REGA records, with simple tools to value a property.</p>
+ <button class="hsearch" id="hm-s"><span>Search a city, district or tool…</span><kbd>/</kbd></button>
+ <div class="hbtn"><a class="btn on" href="#overview">Explore the market</a><a class="btn" href="#comps">Value a property</a></div></div></section>
+ <section class="lstats">${K('Deeds recorded, 18 cities',f0(tot),fp(pct(tot,tot0))+' vs Q1 2025','rei','Q1 2026')}${K(T('REPI')+' price index, KSA','+1.2% YoY','Residential +2.3%','repi','Q3 2026')}${K('3M '+T('SAIBOR'),'≈5.2%','2026 average so far','ajc','May 2026')}${K('New bank mortgages','SAR 4.61 bn','In one month','mtgOct','Oct 2026')}</section>
+ <section class="lsec"><h2>What do you want to do?</h2><div class="acards">${acts.map(([h,t,d])=>`<a class="acard" href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[h]}</svg><b>${t}</b><span>${d}</span></a>`).join('')}</div></section>
+ <section class="lsec"><h2>Pick a city</h2><div class="ccards">${cs.map(c=>{const ap=typ(c,'2026Q1','Apartment')?.[3],ch=pct(ap,typ(c,'2025Q1','Apartment')?.[3]);return `<a class="ccard" href="#txn" data-city="${esc(c.name)}"><svg viewBox="0 0 120 120" aria-hidden="true">${MINI[c.name]||''}</svg><div><b>${esc(c.name)}</b><span class="ar">${esc(c.ar)}</span><em>${ap?'Apartments SAR '+f0(ap)+'/sqm':''}${ch!=null?` <i class="${ch>=0?'up':'dn'}">${fp(ch)}</i>`:''}</em></div></a>`}).join('')}</div>
+ <p class="lmore"><a href="#city">All 18 cities →</a> · <a href="#overview">Full market overview →</a></p>${cite('rei','Q1 2026','apartment sale prices from REGA indicators; change vs Q1 2025')}</section>
+ <section class="lnew"><b>New here?</b> <button class="lnk" id="hm-tour">Take the 1-minute tour</button> or open the <button class="lnk" id="hm-menu">full menu</button> to see every page.</section>`};
 
 /* CITY COMPARISON */
 R.city=()=>{const rows=D.cities.map(c=>{const a=rqq(c,'2026Q1'),b=rqq(c,'2025Q1'),ap=typ(c,'2026Q1','Apartment')?.[3],ar=rnt(c,'2026Q1','Apartment')?.[3];return [c.name,a?.[1],pct(a?.[1],b?.[1]),a?.[2],c.mR,pct(c.mR,c.mR0),c.mC,ap,pct(ap,typ(c,'2025Q1','Apartment')?.[3]),typ(c,'2026Q1','Villa')?.[3],ar,ap&&ar?ar/ap*100:null,c.districts.length]});
@@ -858,14 +951,14 @@ function applyLang(){const ar=LANG==='ar';document.documentElement.lang=ar?'ar':
  $('#side').innerHTML=MODS.map(([c,h,n],i)=>(i===0?`<h6>${tl('Market data')}</h6>`:c==='DD'?`<h6>${tl('Deal tools')}</h6>`:c==='METH'?`<h6>${tl('Reference')}</h6>`:'')+`<a href="#${h}"><b>${c}</b><span>${ar?AR[c]||n:n}</span></a>`).join('');
  $('#cmdOpen span').textContent=tl('Search modules, codes, districts, REITs, sources');$('.gcity').firstChild.textContent=tl('City')+' ';$('.asof').textContent=tl('As of 11 Dec 2026');theme(store.get('aq-theme2','light'))}
 const TOUR=[['#citySel','Pick a city','Every market screen follows this city. 18 cities are covered.'],['#cmdOpen','Search anything','Press / or Ctrl K, then type a code like COMPS, a district or a REIT.'],['#side','Functions','Market data on top, deal tools below: build comps, value, and generate an IC memo.'],['#langBtn','Arabic','Switch the interface to Arabic at any time.']];
-function tour(i=0){$('#tourx')?.remove();if(i>=TOUR.length){store.set('aq-tour',1);return}const [sel,t,b]=TOUR[i];const el=$(sel);if(!el){tour(i+1);return}const r=el.getBoundingClientRect();const d=document.createElement('div');d.id='tourx';d.className='tourx';d.innerHTML=`<div class="tring" style="left:${r.left-4}px;top:${r.top-4}px;width:${r.width+8}px;height:${Math.min(r.height,300)+8}px"></div><div class="tcard" style="left:${Math.max(12,Math.min(innerWidth-300,r.left))}px;top:${Math.min(innerHeight-170,r.top+Math.min(r.height,300)+14)}px"><b>${t}</b><p>${b}</p><div class="acts"><span class="mut">${i+1} / ${TOUR.length}</span><button class="btn" id="t-skip">Skip</button><button class="btn on" id="t-next">${i===TOUR.length-1?'Done':'Next'}</button></div></div>`;document.body.appendChild(d);$('#t-next').onclick=()=>tour(i+1);$('#t-skip').onclick=()=>tour(TOUR.length)}
+function tour(i=0){$('#tourx')?.remove();if(i>=TOUR.length){store.set('aq-tour',1);return}const [sel,t,b]=TOUR[i];let el=$(sel);if(el&&!el.getClientRects().length)el=$('#menuBtn');if(!el){tour(i+1);return}const r=el.getBoundingClientRect();const d=document.createElement('div');d.id='tourx';d.className='tourx';d.innerHTML=`<div class="tring" style="left:${r.left-4}px;top:${r.top-4}px;width:${r.width+8}px;height:${Math.min(r.height,300)+8}px"></div><div class="tcard" style="left:${Math.max(12,Math.min(innerWidth-300,r.left))}px;top:${Math.min(innerHeight-170,r.top+Math.min(r.height,300)+14)}px"><b>${t}</b><p>${b}</p><div class="acts"><span class="mut">${i+1} / ${TOUR.length}</span><button class="btn" id="t-skip">Skip</button><button class="btn on" id="t-next">${i===TOUR.length-1?'Done':'Next'}</button></div></div>`;document.body.appendChild(d);$('#t-next').onclick=()=>tour(i+1);$('#t-skip').onclick=()=>tour(TOUR.length)}
 
 /* SRC */
 R.src=()=>head('SRC','Source directory','Every source named in the terminal, with owner, coverage, frequency, cost, language and the modules that use it.')+`<div class="grid">${P('All sources',table('t-src',[{l:'Name',f:(v,r)=>`<a href="${r[7]}" target="_blank" rel="noopener">${esc(v)}</a>${r[1]?` <span class="ar">${esc(r[1])}</span>`:''}`},{l:'Arabic',f:()=>''},{l:'Owner'},{l:'Data',w:1},{l:'Frequency'},{l:'Cost'},{l:'Language'},{l:'Link',f:v=>`<span class="mut">${esc(v.replace('https://',''))}</span>`},{l:'Modules',f:v=>v.split(' ').map(c=>`<a href="#${c.toLowerCase()}" class="mono">${c}</a>`).join(' ')}],DIR,{sort:0,dir:'a'}))}</div>`;
 
 /* ---------- router ---------- */
 const codes=Object.fromEntries(MODS.map(m=>[m[0],m[1]]));
-function route(){obs.splice(0).forEach(o=>o.disconnect());const mn=$('#main');mn.onclick=mn.oninput=mn.onchange=null;const h=location.hash.slice(1);const v=R[h]?h:'home';$('#main').innerHTML=R[v]();
+function route(){obs.splice(0).forEach(o=>o.disconnect());const mn=$('#main');mn.onclick=mn.oninput=mn.onchange=null;const h=location.hash.slice(1);const v=R[h]?h:'home';document.body.classList.toggle('landing',v==='home');$('#main').innerHTML=R[v]();
  $$('#side a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));$('#side').classList.remove('open');
  Object.keys(TB).forEach(id=>{if(document.getElementById(id))drawT(id)});showDL();post(v);window.scrollTo(0,0)}
 function post(v){
@@ -876,7 +969,7 @@ function post(v){
   $('#main').onclick=(e=>{const s=e.target.closest('[data-star]');if(s){const ar=s.dataset.star,i=WL.dists.findIndex(x=>x[0]===CITY&&x[1]===ar);if(i>=0)WL.dists.splice(i,1);else WL.dists.push([CITY,ar]);store.set('aq-watch',WL);s.textContent=i>=0?'☆':'★';return}const a=e.target.closest('[data-d]');if(a){e.preventDefault();tx.dist=a.dataset.d;$('#tx-dist').value=tx.dist;txOut();$('#tx-out').scrollIntoView({behavior:'smooth',block:'start'})}})}
  if(v==='rent'){const c=cty(),qs=['2025Q1','2025Q2','2025Q3','2025Q4','2026Q1'];line($('#ch-rent'),qs.map(ql),[['Studio','var(--c4)'],['Villa','var(--c2)'],['Duplex','var(--c5)'],['Apartment','var(--c1)'],['Floor','var(--c3)']].map(([t,col])=>({n:t,v:qs.map(q=>rnt(c,q,t)?.[3]??null),c:col})))}
  const cs=$('#citySel2');if(cs)cs.onchange=()=>setCity(cs.value);
- if(v==='home'){const t_=$('#wel-t');if(t_)t_.onclick=()=>tour(0);const x=$('#wel-x');if(x)x.onclick=()=>{store.set('aq-welcome',1);$('#wel').remove()}}
+ if(v==='home'){$('#hm-s').onclick=()=>$('#cmdOpen').click();$('#hm-tour').onclick=()=>tour(0);$('#hm-menu').onclick=e=>{e.stopPropagation();$('#side').classList.add('open')}}
  if(v==='comps'){cbFind();cbDraw();const ss=()=>{const o=store.get('aq-subj',{});o.city=$('#sb-city').value;o.dist=$('#sb-dist').value;o.use=$('#sb-use').value;store.set('aq-subj',o);cf.city=o.city;cf.use=o.use||'';$('#cb-city').value=cf.city;$('#cb-use').value=cf.use;cbFind()};$('#sb-city').onchange=()=>{ss();const o=store.get('aq-subj',{});o.dist='';store.set('aq-subj',o);cf.city=o.city;route()};$('#sb-dist').onchange=()=>{ss();cbDraw()};$('#sb-use').onchange=ss;{const o=store.get('aq-subj',{});if(o.use&&!cf.use){cf.use=o.use;$('#cb-use').value=o.use;cbFind()}}$('#sb-sug').onclick=()=>{ss();const s=store.get('aq-subj',{});if(!s.dist){$('#sb-msg').textContent='Choose a district first.';return}const r=suggest();$('#sb-msg').textContent=r.found?`Added ${r.n} comps from ${(cty(s.city).districts.find(d=>d[1]===s.dist)||[s.dist])[0]} and ${r.near} nearby districts${r.hasGeo?'':' (no boundary for this district, so same district only)'}.`:'No clean comps found nearby. Widen the use filter or pick comps manually.';cbDraw();cbFind()};$('#cb-xl').onclick=e=>{if(!basket.length){e.target.textContent='Add comps first';return}compsXLSX(e.target)};$('#cb-use').value=cf.use;$('#cb-min').value=String(cf.min);['#cb-city','#cb-use','#cb-min'].forEach(s=>$(s).onchange=()=>{cf.city=$('#cb-city').value;cf.use=$('#cb-use').value;cf.min=+$('#cb-min').value;cbFind()});$('#cb-q').oninput=e=>{cf.q=e.target.value;cbFind()};$('#cb-trim').onchange=cbFind;
   $('#main').onclick=(e=>{const a=e.target.closest('[data-add]');if(a){const x=cbFind.L.find(x=>x[0]+x[3]+x[5]===a.dataset.add);if(x){basket.push({id:a.dataset.add,d:x[0],city:x[1],dist:x[2],a:x[6],p:x[5],t:0,l:0,s:0,c:0});a.textContent='Added';a.disabled=true;cbDraw()}return}const r=e.target.closest('[data-rm]');if(r){basket.splice(+r.dataset.rm,1);cbDraw();cbFind();return}
    if(e.target.id==='cb-clear'){basket=[];cbDraw();cbFind()}if(e.target.id==='cb-copy'){navigator.clipboard.writeText(cbCSV()).then(()=>e.target.textContent='Copied',()=>e.target.textContent='Copy blocked')}if(e.target.id==='cb-dl'&&DL)DL.save({filename:'comps-sheet.csv',data:new Blob([cbCSV()],{type:'text/csv'})}).catch(()=>{})});
