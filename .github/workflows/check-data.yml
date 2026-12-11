@@ -1,0 +1,62 @@
+name: Check for new data
+
+# Runs on the 5th of every month, and whenever you press "Run workflow".
+on:
+  schedule:
+    - cron: "0 6 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Rebuild the data from the public sources
+        run: bash pipeline/build.sh preview
+
+      - name: Compare with the data the site uses now
+        id: cmp
+        run: |
+          if diff -q pipeline/source-files.txt preview/source-files.txt >/dev/null; then
+            echo "new=no" >> "$GITHUB_OUTPUT"
+            echo "No new source files. Nothing to do."
+          else
+            echo "new=yes" >> "$GITHUB_OUTPUT"
+            diff pipeline/source-files.txt preview/source-files.txt | grep '^>' | sed 's/^> /- /' > preview/new-files.md || true
+            cat preview/new-files.md
+          fi
+
+      - name: Keep the rebuilt data for download
+        if: steps.cmp.outputs.new == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-data
+          path: preview/
+
+      - name: Open an issue so you know
+        if: steps.cmp.outputs.new == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "New MoJ/REGA files were published:"
+            echo
+            cat preview/new-files.md
+            echo
+            echo "The rebuilt data is attached to this run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "Next step: ask Claude to update the site to the new quarter (headlines, labels and charts), then check and publish."
+          } > body.md
+          gh issue create --title "New data available ($(date +%Y-%m-%d))" --body-file body.md
