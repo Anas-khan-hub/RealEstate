@@ -80,7 +80,7 @@ body.landing main{padding:0 0 40px}
 .lstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:26px clamp(18px,5vw,64px) 6px;margin-top:-6px}
 .lstats .k{background:var(--pan);border:1px solid var(--line);box-shadow:0 4px 18px rgba(60,50,140,.05)}
 .lstats .k .v{font-size:clamp(20px,2vw,26px)}
-.lsec{padding:30px clamp(18px,5vw,64px) 0}
+.lsec{padding:30px clamp(18px,5vw,64px) 0}.hero+.lsec{padding-top:36px}
 .lsec h2{font:600 22px "IBM Plex Sans";letter-spacing:-.01em;margin:0 0 14px}
 .acards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .acard{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:3px;padding:18px;border-radius:16px;background:var(--pan);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
@@ -556,7 +556,6 @@ R.home=()=>{const tot=D.cities.reduce((s,c)=>s+(rqq(c,'2026Q1')?.[1]||0),0),tot0
  return `<section class="hero">${SKY}<div class="hero-in"><p class="eyebrow">Free market intelligence · 18 Saudi cities</p><h1>Saudi real estate, in one place.</h1><p class="lede">Prices, rents, deals and districts from official Ministry of Justice and REGA records, with simple tools to value a property.</p>
  <button class="hsearch" id="hm-s"><span>Search a city, district or tool…</span><kbd>/</kbd></button>
  <div class="hbtn"><a class="btn on" href="#overview">Explore the market</a><a class="btn" href="#comps">Value a property</a></div></div></section>
- <section class="lstats">${K('Deeds recorded, 18 cities',f0(tot),fp(pct(tot,tot0))+' vs Q1 2025','rei','Q1 2026')}${K(T('REPI')+' price index, KSA','+1.2% YoY','Residential +2.3%','repi','Q3 2026')}${K('3M '+T('SAIBOR'),'≈5.2%','2026 average so far','ajc','May 2026')}${K('New bank mortgages','SAR 4.61 bn','In one month','mtgOct','Oct 2026')}</section>
  <section class="lsec"><h2>What do you want to do?</h2><div class="acards">${acts.map(([h,t,d])=>`<a class="acard" href="#${h}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[h]}</svg><b>${t}</b><span>${d}</span></a>`).join('')}</div></section>
  <section class="lsec"><h2>Pick a city</h2><div class="ccards">${cs.map(c=>{const ap=typ(c,'2026Q1','Apartment')?.[3],ch=pct(ap,typ(c,'2025Q1','Apartment')?.[3]);return `<a class="ccard" href="#txn" data-city="${esc(c.name)}"><svg viewBox="0 0 120 120" aria-hidden="true">${MINI[c.name]||''}</svg><div><b>${esc(c.name)}</b><span class="ar">${esc(c.ar)}</span><em>${ap?'Apartments SAR '+f0(ap)+'/sqm':''}${ch!=null?` <i class="${ch>=0?'up':'dn'}">${fp(ch)}</i>`:''}</em></div></a>`}).join('')}</div>
  <p class="lmore"><a href="#city">All 18 cities →</a> · <a href="#overview">Full market overview →</a></p>${cite('rei','Q1 2026','apartment sale prices from REGA indicators; change vs Q1 2025')}</section>
