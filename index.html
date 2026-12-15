@@ -440,7 +440,7 @@ function line(el,X,series,o={}){const s=el.querySelector('svg');const draw=()=>{
  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);g+=`<line x1="${m.l}" x2="${m.l+w}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${o.fmt?o.fmt(v):f0(v)}</text>`}
  const step=Math.ceil(X.length/(W<520?5:10));X.forEach((x,i)=>{if(i%step==0||i==X.length-1)g+=`<text x="${X_(i)}" y="${H-6}" text-anchor="middle">${esc(x)}</text>`});
  const used=[];series.forEach(z=>{let d='',pen=false;z.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X_(i)+','+Y(v);pen=true});g+=`<path d="${d}" fill="none" stroke="${z.c}" stroke-width="${z.w||2}" stroke-opacity="${z.o??1}" stroke-linejoin="round" ${z.dash?'stroke-dasharray="4 4"':''}/>`;
-  const li=z.v.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();if(li!=null&&li>=0){let ly=Y(z.v[li])+4;while(used.some(u=>Math.abs(u-ly)<13))ly+=13;used.push(ly);g+=`<circle cx="${X_(li)}" cy="${Y(z.v[li])}" r="3" fill="${z.c}"/><text x="${X_(li)+6}" y="${ly}" style="fill:${z.c}">${esc(z.n)}</text>`}});
+  z.v.forEach((v,i)=>{if(v!=null&&z.v[i-1]==null&&z.v[i+1]==null)g+=`<circle cx="${X_(i)}" cy="${Y(v)}" r="3" fill="${z.c}"/>`});const li=z.v.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();if(li!=null&&li>=0){let ly=Y(z.v[li])+4;while(used.some(u=>Math.abs(u-ly)<13))ly+=13;used.push(ly);g+=`<circle cx="${X_(li)}" cy="${Y(z.v[li])}" r="3" fill="${z.c}"/><text x="${X_(li)+6}" y="${ly}" style="fill:${z.c}">${esc(z.n)}</text>`}});
  s.innerHTML=g};const ro=new ResizeObserver(draw);if(s._ro)s._ro.disconnect();s._ro=ro;ro.observe(s);obs.push(ro)}
 function bars(rows,o={}){const mx=Math.max(...rows.map(r=>Math.abs(r[1])))||1;return `<div class="fun ${o.cls||''}">`+rows.map(r=>`<div class="r ${r[2]||''}"><span>${esc(r[0])}</span><div class="t"><i style="width:${Math.abs(r[1])/mx*100}%;${r[1]<0?'background:var(--neg)':''}"></i></div><span class="n">${o.fmt?o.fmt(r[1]):f0(r[1])}</span></div>`).join('')+'</div>'}
 
@@ -533,17 +533,19 @@ const OVSEC=[['Prices',[
  ['Financing & building costs (whole Kingdom)',[
  ['ov-mg','New home mortgages','Value of new home loans banks gave to individuals each quarter.','SAR','gh','SAMA monthly bulletin, Table 12f; complete quarters only; excludes interest'],
  ['ov-mr','Mortgage rate','Average interest rate on new home loans.','% a year','gpg','see Borrowing & rates for details'],
- ['ov-cc','Construction cost index','GASTAT’s index of building costs (materials, labour, energy). Only a few months are published so far, and there is no separate residential or commercial index yet.','Index','gh','GASTAT construction cost index, general, via KAPSARC open data']]]];
+ ['ov-cc','Construction cost per sqm, Riyadh','What it costs to build one square metre in Riyadh, from Turner & Townsend’s yearly survey of real projects (US$ converted at SAR 3.75). The average is published every year; apartments and prime offices were broken out only in 2023 and 2024, and 2020–2022 figures are not public.','SAR/sqm','tt25','survey year; build cost only, excludes land, fees and VAT']]]];
+const CCOST={avg:{'2019':1288*3.75,'2023':2379*3.75,'2024':2593*3.75,'2025':3112*3.75,'2026':2874*3.75},apt:{'2023':2003*3.75,'2024':673.5*10.764},off:{'2023':2136*3.75,'2024':790*10.764}};
+const CCSRC=[['ICMS 2019','https://www.zawya.com/en/press-release/construction-costs-rising-in-middle-east-as-recovering-commodity-prices-bolster-investment-report-xq7pe312'],['ICMS 2023','https://www.zawya.com/en/projects/construction/construction-market-in-riyadh-overheating-dubai-hot-and-qatar-most-expensive-wdiqjlpx'],['ICMS 2024','https://zawya.com/en/press-release/research-and-studies/giga-projects-boost-investment-in-the-middle-east-but-supply-chain-imbalance-remains-t5tm3xty'],['2024 by type (Enterprise)','https://enterpriseam.com/ksa/2024/06/24/riyadh-is-the-regions-most-expensive-city-for-real-estate-builders-report/'],['GCMI 2025','https://publications.turnerandtownsend.com/global-construction-market-intelligence-2025/middle-east'],['GCMI 2026','https://publications.turnerandtownsend.com/global-construction-market-intelligence-2026/middle-east']];
 R.overview=()=>{const tot=D.cities.reduce((s,c)=>s+(rqq(c,'2026Q1')?.[1]||0),0),tot0=D.cities.reduce((s,c)=>s+(rqq(c,'2025Q1')?.[1]||0),0);
  return `<div class="crumb"><a href="#home">HOME</a> › MARKET OVERVIEW</div><div class="mh"><div><h1>Saudi real estate at a glance</h1><p class="purpose">The key market trends over time, one chart per measure, comparing the six biggest cities. Pick a city to highlight it in every chart.</p></div></div>
  <div class="ovbar"><label>Highlight<select id="ov-f">${D.cities.map(c=>`<option ${c.name===ovF?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><div class="seg" role="group" aria-label="Show values as"><button class="btn ${ovY?'':'on'}" data-ovy="0">Actual values</button><button class="btn ${ovY?'on':''}" data-ovy="1">Change vs a year ago</button></div></div>
- ${OVSEC.map(([h,cs])=>`<h2 class="ovh">${h}</h2><div class="ovgrid">${cs.map(([id,t,d,u,src,note])=>`<section class="ovc"><h3>${t}</h3><p class="ovd">${d}</p><p class="ovk" id="${id}-k"></p><div class="fig" id="${id}"><svg></svg></div><p class="ovu">${ovY&&!/Mortgage rate/.test(t)?'% change vs same quarter a year earlier':u}</p>${cite(src,'latest available',note)}</section>`).join('')}</div>`).join('')}
+ ${OVSEC.map(([h,cs])=>`<h2 class="ovh">${h}</h2><div class="ovgrid">${cs.map(([id,t,d,u,src,note])=>`<section class="ovc"><h3>${t}</h3><p class="ovd">${d}</p><p class="ovk" id="${id}-k"></p><div class="fig" id="${id}"><svg></svg></div><p class="ovu">${ovY&&!/Mortgage rate|Construction cost/.test(t)?'% change vs same quarter a year earlier':u}</p>${id==='ov-cc'?`<p class="cite">Sources: Turner & Townsend ${CCSRC.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')} · ${note}. 2024 apartment and office values are midpoints of SAR/sq ft ranges converted to sqm.</p>`:cite(src,'latest available',note)}</section>`).join('')}</div>`).join('')}
  <p class="cite" style="margin-top:18px">Deeds across the 18 cities: ${f0(tot)} in Q1 2026 vs ${f0(tot0)} a year earlier. Looking for the numbers in a table? See <a href="#city">Compare cities</a>.</p>`};
 function ovDraw(){const cities=[...new Set([...OVC,ovF])];const big=n=>n===ovF;
  const fmtK=v=>Math.abs(v)>=1e9?(v/1e9).toFixed(1)+' bn':Math.abs(v)>=1e6?(v/1e6).toFixed(0)+' mn':Math.abs(v)>=1e4?(v/1e3).toFixed(0)+'k':f0(v);
  const yo=(m)=>{if(!ovY)return m;const o={};for(const q in m){const p=m[qPrev(q)];o[q]=p&&m[q]!=null?(m[q]/p-1)*100:null}return o};
  const fmtY=v=>(v>=0?'+':'')+v.toFixed(0)+'%';
- const plot=(id,maps,o={})=>{const el=$('#'+id);if(!el)return;const ms=maps.map(s=>({...s,m:o.noY?s.m:yo(s.m)}));let X=[...new Set(ms.flatMap(s=>Object.keys(s.m).filter(q=>s.m[q]!=null)))].sort();if(!X.length){el.innerHTML='<p class="mut">No data yet.</p>';return}
+ const plot=(id,maps,o={})=>{const el=$('#'+id);if(!el)return;const ms=maps.map(s=>({...s,m:o.noY?s.m:yo(s.m)}));let X=o.X||[...new Set(ms.flatMap(s=>Object.keys(s.m).filter(q=>s.m[q]!=null)))].sort();if(!X.length){el.innerHTML='<p class="mut">No data yet.</p>';return}
   const ser=ms.map((s,i)=>({n:s.n,v:X.map(q=>s.m[q]??null),c:s.c||OVCOL[i%OVCOL.length],w:big(s.n)||s.hl?3.4:1.6,o:big(s.n)||s.hl||ms.length<3?1:.7}));
   line(el,X.map(q=>/Q/.test(q)?ql(q):q),ser,{fmt:ovY&&!o.noY?fmtY:(o.fmt||fmtK),r:96,...(o.zero&&!ovY?{min:0}:{})});
   const f=ms.find(s=>big(s.n)||s.hl)||ms[0],ks=Object.keys(f.m).filter(q=>f.m[q]!=null).sort(),lq=ks[ks.length-1];const kk=$('#'+id+'-k');
@@ -553,6 +555,7 @@ function ovDraw(){const cities=[...new Set([...OVC,ovF])];const big=n=>n===ovF;
  plot('ov-pc',cities.map(n=>({n,m:Object.fromEntries((C(n)?.q||[]).map(r=>[r[0],r[4]]))})));
  plot('ov-dn',cities.map(n=>({n,m:Object.fromEntries((C(n)?.rq||[]).map(r=>[r[0],r[1]]))})),{zero:1});
  plot('ov-dv',cities.map(n=>({n,m:Object.fromEntries((C(n)?.rq||[]).map(r=>[r[0],r[2]]))})),{zero:1});
+ plot('ov-cc',[{n:'Average, all types',hl:1,c:'var(--acc)',m:CCOST.avg},{n:'Apartments',c:'var(--c2)',m:CCOST.apt},{n:'Prime offices',c:'var(--c3)',m:CCOST.off}],{noY:1,fmt:v=>f0(v),X:['2019','2020','2021','2022','2023','2024','2025','2026']});
  {const m={};MRATE.forEach(r=>{const [a,b]=r[0].split(' ');m['20'+b+a]=r[1]});plot('ov-mr',[{n:'Mortgage rate',m,hl:1}],{noY:1,fmt:v=>v.toFixed(1)+'%'})}
  if(!OV){fetch('ov.json').then(r=>r.json()).then(j=>{OV=j;ovDraw()}).catch(()=>{['ov-ri','ov-rs','ov-ra','ov-rv','ov-rh','ov-ro','ov-mg','ov-cc'].forEach(i=>{const e=$('#'+i);if(e)e.innerHTML='<p class="mut">Data did not load. Refresh to try again.</p>'})});return}
  const rg=[...new Set(['Riyadh','Makkah','Madinah','Eastern Province',OVREG[ovF]||'Riyadh'])];
@@ -560,7 +563,7 @@ function ovDraw(){const cities=[...new Set([...OVC,ovF])];const big=n=>n===ovF;
  plot('ov-rs',[['Residential: Total','Homes','var(--c1)'],['Commercial: Total','Commercial','var(--c3)'],['Index number','All property','var(--ink)']].map(([k,n,c])=>({n,c,hl:k==='Index number',m:Object.fromEntries((OV.repis[k]||[]).map(x=>[x[0],x[1]]))})),{fmt:v=>ovY?v:v.toFixed(0)});
  [['ov-ra','Apartment'],['ov-rv','Villa'],['ov-rh','Shop'],['ov-ro','Office']].forEach(([id,t])=>plot(id,cities.map(n=>({n,m:Object.fromEntries(((OV.rent[n]||{})[t]||[]).map(x=>[x[0],x[1]]))}))));
  plot('ov-mg',[{n:'New home loans',hl:1,m:Object.fromEntries(OV.mort.map(x=>[x[0],x[2]*1e6]))}],{zero:1});
- plot('ov-cc',[{n:'Construction costs',hl:1,m:Object.fromEntries(OV.cci.map(x=>[x[0],x[1]]))}],{noY:1,fmt:v=>v.toFixed(1)})}
+}
 
 /* LANDING */
 const SKY=`<svg class="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
