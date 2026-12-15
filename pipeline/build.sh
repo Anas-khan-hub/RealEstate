@@ -13,9 +13,10 @@ cd "$TMP"
 python work/load.py
 python work/rega.py
 GZ="$TMP/gz/sa/" python work/agg2.py
+python work/dtrend.py
 cd - >/dev/null
 mkdir -p "$OUT"
-cp "$TMP/site/data3.json" "$TMP/site/geo.json" "$OUT/"
+cp "$TMP/site/data3.json" "$TMP/site/geo.json" "$TMP/site/dtrend.json" "$OUT/"
 ( cd "$TMP/data" && git rev-parse HEAD ) > "$OUT/source-version.txt"
 ls "$TMP/data/moj/sales" "$TMP/data/rega/quarterlies/sales" "$TMP/data/rega/quarterlies/rental" > "$OUT/source-files.txt"
 echo "Built into $OUT"
