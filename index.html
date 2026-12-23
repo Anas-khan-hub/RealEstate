@@ -23,6 +23,13 @@ a{color:var(--acc2)}
 .n{text-align:right;white-space:nowrap}
 .pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ecin{margin:0 0 6px;color:var(--mut);font-size:14px}.ecchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.ecchips .btn{padding:4px 10px;border-radius:999px;font-size:12px;display:inline-flex;align-items:center;gap:6px}.ecchips .btn i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.fun .r.hl span{font-weight:600}.fun .r.tot{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}.fun .r.tot .t i{background:var(--mut)}
+.sleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:0 0 8px}.sleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.stk .r,.prb .r{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:8px;align-items:center;padding:3px 0;font-size:13px}.prb .r{grid-template-columns:9em minmax(0,1fr)}
+.stk .t{height:16px;display:flex;border-radius:8px;overflow:hidden;min-width:4px}.stk .t i{display:block;height:100%}.stk .n{text-align:right;font-variant-numeric:tabular-nums}
+.prb .t{display:flex;align-items:center;gap:6px;height:13px;margin:2px 0}.prb .t i{display:block;height:100%;border-radius:6px}.prb .t b{font-weight:500;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.stk .r{grid-template-columns:7em minmax(0,1fr) 4.5em}.prb .r{grid-template-columns:7em minmax(0,1fr)}}
 </style>
 <script data-goatcounter="https://realestateksa.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
 <script>(function(){function c(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname+(location.hash||'#home')})}catch(e){}}window.addEventListener('load',function(){setTimeout(c,300)});window.addEventListener('hashchange',c)})();</script>
@@ -297,6 +304,13 @@ gdp2:['GASTAT and MoF via Anadolu','https://aa.com.tr/en/economy/saudi-arabia-re
 cpi:['GASTAT CPI Oct 2026 via Saudi Gazette','https://saudigazette.com.sa/article/666265/saudi-arabia/inflation-in-saudi-arabia-reaches-17-in-october'],
 lfs:['GASTAT LFS Q2 2026 via Argaam','https://www.argaam.com/en/article/articledetail/id/1940210'],
 pop:['GASTAT via Argaam','https://www.argaam.com/en/article/articledetail/id/1827144'],
+popReg:['GASTAT census 2022 (revised 2010–2022 series) via GLMM','https://gulfmigration.grc.net/saudi-arabia-total-population-by-administrative-region-of-residence-2011-2022/'],
+dsau:['DataSaudi (Ministry of Economy and Planning; GASTAT data)','https://datasaudi.sa/en/region/al-riyadh'],
+lms:['GASTAT register-based labour market statistics via GLMM','https://gulfmigration.grc.net/saudi-arabia-employed-population-aged-15-and-above-by-nationality-saudi-non-saudi-sex-and-administrative-region-q4-2023/'],
+gosi:['GASTAT social insurance statistics via Argaam and Okaz','https://www.argaam.com/en/article/articledetail/id/1871718'],
+un22:['GASTAT labour force survey via Saudi Gazette','https://www.saudigazette.com.sa/article/631270'],
+hies:['GASTAT Household Income and Consumption Expenditure Survey 2023 via KAPSARC','https://www.stats.gov.sa/documents/20117/0/Household+Income+and+Consumption+Expenditure+Survey23+EN.pdf'],
+posw:['SAMA weekly point-of-sale reports','https://www.sama.gov.sa/en-US/Statistics/Indices/Pages/POS.aspx'],
 popR:['UN World Urbanization Prospects via Macrotrends','https://macrotrends.net/global-metrics/cities/22432/riyadh/population'],
 tasi:['Argaam','https://www.argaam.com/en/article/articledetail/id/1940536'],
 reitidx:['Investing.com','https://za.investing.com/indices/tmisi-candlestick'],
@@ -366,6 +380,11 @@ const DIR=[
 ['Argaam','أرقام','Media','Financials, announcements, data tables','Daily','Freemium','AR/EN','https://www.argaam.com','LIST FIN'],
 ['Mubasher','مباشر','Media','Announcements and prices','Daily','Free','AR/EN','https://english.mubasher.info','LIST'],
 ['SAMA monthly bulletin','','Government','Real estate credit, new mortgages, SAIBOR, POS','Monthly / weekly','Free','AR/EN','https://www.sama.gov.sa','FIN SECT'],
+['GASTAT population and census','التعداد السكاني','Government','Population by region; census 2022 and yearly estimates','Yearly','Free','AR/EN','https://www.stats.gov.sa','MACRO'],
+['GASTAT labour market statistics','إحصاءات سوق العمل','Government','Workers by region and nationality, unemployment, social insurance','Quarterly','Free','AR/EN','https://www.stats.gov.sa','MACRO'],
+['GASTAT household income and expenditure survey','مسح دخل وإنفاق الأسرة','Government','Household income and spending by region and category','Every 5 years','Free','AR/EN','https://www.stats.gov.sa','MACRO'],
+['DataSaudi','داتا السعودية','Government','Regional profiles: population, jobs, unemployment, prices','Quarterly / yearly','Free','AR/EN','https://datasaudi.sa','MACRO'],
+['SAMA weekly point-of-sale report','','Government','Card spending by city and activity','Weekly','Free','AR/EN','https://www.sama.gov.sa/en-US/Statistics/Indices/Pages/POS.aspx','MACRO SECT'],
 ['REDF','صندوق التنمية العقارية','Government','Mortgage subsidy data','Monthly','Free','AR/EN','https://www.redf.gov.sa','FIN'],
 ['Saudi Real Estate Refinance Co.','','Government (PIF)','Mortgage refinancing','Ad hoc','Free','EN/AR','https://www.src.sa','FIN'],
 ['Fitch, Moody’s, S&P','','Rating agency','Developer and bank ratings','Ad hoc','Paid','EN','https://www.fitchratings.com','FIN'],
@@ -783,13 +802,76 @@ function tc(){const p=+$('#tc-p').value,f=$('#tc-b').value==='f',c=$('#tc-c').va
  $('#tc-out').innerHTML=`<div class="kv">${rows.map(x=>`<span>${x[0]}</span><b>SAR ${f0(x[1])}</b>`).join('')}<span><b>Total</b></span><b style="color:var(--acc)">SAR ${f0(t)} · ${(t/p*100).toFixed(2)}%</b></div>`}
 
 /* MACRO */
-R.macro=()=>head('MACRO','Macro and demographics','The economy behind demand.')+
+R.macro=()=>head('MACRO','Macro and demographics','The economy behind demand, and how each region compares on people, jobs, income and spending.')+
  `<div class="kpis">${K('Real GDP growth','−3.2% YoY','Q3 2026; oil −21%','gdp','Q3 2026')}${K('Non-oil GDP growth','+2.8% YoY','Q3 2026','gdp','Q3 2026')}${K('CPI inflation','1.7% YoY','Housing and utilities +3.5%','cpi','Oct 2026')}${K('Population','35.3 mn','+4.7% in 2024','pop','2024')}</div>
- <div class="grid">${P('What it means for real estate',`<div class="icards"><div class="icard"><i>🛢️</i><b>Oil income is down</b><span>Oil output fell 21% in Q3 2026 after the regional war began in March.</span></div><div class="icard"><i>🏙️</i><b>The rest of the economy still grows</b><span>Non-oil activity, which drives demand for homes, offices and shops, grew about 3%.</span></div><div class="icard"><i>🏦</i><b>Government cash is tighter</b><span>Expect slower giga-project spending and more reliance on private developers.</span></div><div class="icard"><i>👥</i><b>More people, more demand</b><span>The population grew 4.7% in 2024; Riyadh is close to 8 million people.</span></div></div>`+cite('gdp2','8 Dec 2026')+cite('pop','2024')+cite('popR','2025'),{c:'c12'})}
+ <div class="grid">${P('What it means for real estate',`<div class="icards"><div class="icard"><i>🛢️</i><b>Oil income is down</b><span>Oil output fell 21% in Q3 2026 after the regional war began in March.</span></div><div class="icard"><i>🏙️</i><b>The rest of the economy still grows</b><span>Non-oil activity, which drives demand for homes, offices and shops, grew about 3%.</span></div><div class="icard"><i>🏦</i><b>Government cash is tighter</b><span>Expect slower giga-project spending and more reliance on private developers.</span></div><div class="icard"><i>👥</i><b>More people, more demand</b><span>The population grew 4.7% in 2024; Riyadh Region passed 9.5 million people.</span></div></div>`+cite('gdp2','8 Dec 2026')+cite('pop','2024')+cite('dsau','2024'),{c:'c12'})}
  ${P('Economic growth by activity, Q3 2026 (change vs a year ago)',bars([['Non-oil activities',2.8],['Government activities',-1.4],['Total GDP',-3.2],['Oil activities',-21]],{fmt:v=>(v>0?'+':'')+v.toFixed(1)+'%'})+tkH('Oil output fell sharply, but the non-oil economy, which drives demand for homes, offices and shops, still grew 2.8%.')+cite('gdp2','8 Dec 2026'),{c:'c6'})}
  ${P('Official home and property prices (change vs a year ago)',`<div class="fig" id="mc-repi"><svg></svg></div>`+cite('gh','latest available','GASTAT real estate price index via KAPSARC open data'),{c:'c6'})}
+ ${P('City by city: people, jobs, income and spending',`<p class="ecin">Saudi statistics on people, jobs and income are published by <b>region</b> (for example, Riyadh Region also includes Al-Kharj and Diriyah). Card spending is published by <b>city</b>. Each chart says which one it uses and how recent it is.</p><div id="ec-load" class="mut">Loading regional data…</div>`,{c:'c12'})}
+ ${P('How fast each region’s population is growing',`<div class="tools"><div class="seg" role="group" aria-label="Show population as" id="ec-popseg"><button class="btn on" data-m="g">Growth % a year</button><button class="btn" data-m="n">Number of people</button></div></div><div class="ecchips" id="ec-chips" role="group" aria-label="Regions to show"></div><div class="fig" id="ec-pop"><svg></svg></div>`+cite('popReg','2010–2022, revised after the 2022 census')+cite('dsau','2024'),{c:'c12'})}
+ ${P('Population growth since the 2022 census (average per year, 2022 → 2024)',`<div id="ec-p24"></div>`+cite('dsau','2024')+cite('popReg','2022'),{c:'c6'})}
+ ${P('Card spending by city: the same 4 weeks, 2026 vs 2025',`<div id="ec-pos"></div>`+cite('posw','16 Aug–12 Sep 2026 vs 17 Aug–13 Sep 2025'),{c:'c6'})}
+ ${P('Jobs: workers insured with GOSI, by region (millions)',`<div class="fig" id="ec-gosi"><svg></svg></div>`+cite('gosi','Q4 2024–Q4 2025','rounded as reported'),{c:'c6'})}
+ ${P('Jobs growth since end-2023 (average per year)',`<div id="ec-jg"></div>`+cite('lms','Q4 2023')+cite('dsau','Q2 2026'),{c:'c6'})}
+ ${P('Who works where: Saudi and expatriate workers, end-2023',`<div id="ec-wk"></div>`+cite('lms','Q4 2023','excludes domestic workers'),{c:'c6'})}
+ ${P('Unemployment among Saudis by region: 2022 vs 2026',`<div id="ec-un"></div>`+cite('un22','Q3 2022')+cite('dsau','Q2 2026'),{c:'c6'})}
+ ${P('Household income by region, 2023 (SAR a month)',`<div class="tools"><div class="seg" role="group" aria-label="Income measure" id="ec-incseg"><button class="btn on" data-m="hh">Per household</button><button class="btn" data-m="pc">Per person</button></div></div><div id="ec-inc"></div>`+cite('hies','2023','GASTAT survey, every 5 years'),{c:'c6'})}
+ ${P('Where household money goes, by region (SAR a month, 2023)',`<div id="ec-mix"></div>`+cite('hies','2023'),{c:'c6'})}
  ${P('More detail',`<details class="hmlist"><summary>Other indicators</summary><div class="kpis">${K('MoF 2026 forecast','−2.1% GDP','Non-oil +2.5%','gdp2','Nov 2026 budget')}${K('Unemployment, Saudis','6.5%','Overall 3.0%','lfs','Q2 2026')}${K('Riyadh metro population','≈7.95 mn','UN estimate','popR','2025')}</div></details>`,{c:'c12'})}
- ${where(['GASTAT Real Estate Price Index','SAMA monthly bulletin','Ministry of Finance','MISA','IMF Article IV','Oxford Economics'])}</div>`;
+ ${where(['GASTAT population and census','GASTAT labour market statistics','GASTAT household income and expenditure survey','DataSaudi','SAMA weekly point-of-sale report','GASTAT Real Estate Price Index','SAMA monthly bulletin','Ministry of Finance','MISA','IMF Article IV'])}</div>`;
+
+let EC=null,ecM='g',ecInc='hh',ecSel=new Set(['Riyadh','Makkah','Eastern','Madinah','Saudi Arabia']);
+const ECC={'Saudi Arabia':'var(--ink)',Riyadh:'var(--c1)',Makkah:'var(--c2)',Eastern:'var(--c3)',Madinah:'var(--c4)',Asir:'#c46fa0',Jazan:'#b8902a',Qassim:'#4aa7a0',Tabuk:'#8c7bd1',Hail:'#d46a6a','Al-Jouf':'#6f8f3a',Najran:'#a0785a','Northern Borders':'#5c8fbf','Al-Baha':'#9a9a9a'};
+const ecN=r=>r==='Eastern'?'Eastern Province':r==='Saudi Arabia'?'Saudi Arabia':r+(r==='Northern Borders'?'':' Region');
+const sg=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+'%';
+const cagr=(a,b,y)=>(Math.pow(b/a,1/y)-1)*100;
+function stackBars(rows,keys,cols,fmt){const mx=Math.max(...rows.map(r=>r[1].reduce((a,b)=>a+b,0)))||1;
+ return `<div class="sleg">${keys.map((k,i)=>`<span><i style="background:${cols[i]}"></i>${esc(k)}</span>`).join('')}</div><div class="stk">`+rows.map(r=>{const t=r[1].reduce((a,b)=>a+b,0);return `<div class="r"><span>${esc(r[0])}</span><div class="t" style="width:${t/mx*100}%">${r[1].map((v,i)=>`<i style="width:${v/t*100}%;background:${cols[i]}" title="${esc(keys[i])}: ${fmt(v)}"></i>`).join('')}</div><span class="n">${fmt(t)}</span></div>`}).join('')+'</div>'}
+function pairBars(rows,lab,fmt){const mx=Math.max(...rows.flatMap(r=>[r[1],r[2]]))||1;
+ return `<div class="sleg"><span><i style="background:var(--line)"></i>${esc(lab[0])}</span><span><i style="background:var(--c1)"></i>${esc(lab[1])}</span></div><div class="prb">`+rows.map(r=>`<div class="r"><span>${esc(r[0])}</span><div><div class="t"><i style="width:${r[1]/mx*100}%;background:var(--line)"></i><b>${fmt(r[1])}</b></div><div class="t"><i style="width:${r[2]/mx*100}%;background:var(--c1)"></i><b>${fmt(r[2])}</b></div></div></div>`).join('')+'</div>'}
+function ecPop(){const E=EC,el=$('#ec-pop');if(!el)return;const sel=['Saudi Arabia',...E.R].filter(r=>ecSel.has(r));
+ $('#ec-chips').innerHTML=['Saudi Arabia',...E.R].map(r=>`<button class="btn ${ecSel.has(r)?'on':''}" data-r="${r}" aria-pressed="${ecSel.has(r)}"><i style="background:${ECC[r]}"></i>${r==='Eastern'?'Eastern Province':r}</button>`).join('');
+ $$('#ec-popseg .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===ecM));
+ const sr=r=>({n:r==='Saudi Arabia'?'KSA':r==='Northern Borders'?'N. Borders':r==='Eastern'?'Eastern':r,c:ECC[r],w:r==='Saudi Arabia'?3:2});
+ if(ecM==='g'){const X=E.years.slice(1).map(String);line(el,X,sel.map(r=>({...sr(r),v:E.pop[r].slice(1).map((v,i)=>+((v/E.pop[r][i]-1)*100).toFixed(2))})),{fmt:v=>(v>=0?'+':'')+v.toFixed(0)+'%'});
+  const av=sel.map(r=>[r,cagr(E.pop[r][0],E.pop[r][12],12)]).sort((a,b)=>b[1]-a[1]);const r0=av[0];
+  tkSet(el,`From 2010 to 2022, ${ecN(r0[0])} grew fastest of those shown, at ${r0[1].toFixed(1)}% a year on average. Most regions shrank in 2018–2019 and again in 2021 as expatriate workers left, then grew again in 2022.`)}
+ else{const X=[...E.years.map(String),'2023','2024'];line(el,X,sel.map(r=>({...sr(r),v:[...E.pop[r].map(v=>+(v/1e6).toFixed(3)),null,E.p24[r]?+(E.p24[r]/1e6).toFixed(3):null]})),{fmt:v=>v.toFixed(1)+' mn',min:0});
+  const r=sel.find(x=>x!=='Saudi Arabia')||'Saudi Arabia',last=E.p24[r]||E.pop[r][12],yr=E.p24[r]?2024:2022;
+  tkSet(el,`${ecN(r)} had ${(last/1e6).toFixed(2)} million people in ${yr}, up from ${(E.pop[r][0]/1e6).toFixed(2)} million in 2010. The single dots for 2024 are GASTAT estimates; 2023 is not published by region.`)}}
+function ecInc_(){const E=EC,el=$('#ec-inc');$$('#ec-incseg .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===ecInc));
+ const rows=E.R.map(r=>[r==='Eastern'?'Eastern Province':r,E.inc[r][ecInc],r==='Riyadh'?'hl':'']).sort((a,b)=>b[1]-a[1]);rows.push(['Saudi Arabia',E.inc['Saudi Arabia'][ecInc],'tot']);
+ el.innerHTML=bars(rows,{fmt:v=>'SAR '+f0(v)});const nat=E.inc['Saudi Arabia'][ecInc],top=rows[0],low=rows[rows.length-2];
+ tkSet(el,`${top[0]} has the highest average income ${ecInc==='hh'?'per household':'per person'} (SAR ${f0(top[1])} a month, ${sg((top[1]/nat-1)*100,0)} vs the national average); ${low[0]} has the lowest (SAR ${f0(low[1])}). GASTAT runs this survey every five years, so there is no yearly change by region. Nationally, average household income was SAR 10,723 in 2013, 11,984 in 2018 and 11,839 in 2023 (the 2023 figure is after tax and transfers, so it is not exactly comparable).`)}
+function ecDraw(){const E=EC;$('#ec-load')?.remove();ecPop();
+ // population growth 2022->2024
+ {const rows=['Riyadh','Eastern','Makkah','Madinah'].map(r=>[ecN(r),cagr(E.pop[r][12],E.p24[r],2),r==='Riyadh'?'hl':'']).sort((a,b)=>b[1]-a[1]);rows.push(['Saudi Arabia',cagr(E.pop['Saudi Arabia'][12],E.p24['Saudi Arabia'],2),'tot']);
+  const el=$('#ec-p24');el.innerHTML=bars(rows,{fmt:v=>sg(v)+' a year'});tkSet(el,`${rows[0][0]} added people fastest after the census, at about ${rows[0][1].toFixed(1)}% a year, against ${rows[rows.length-1][1].toFixed(1)}% for the whole country. GASTAT publishes 2024 estimates for these regions on DataSaudi; others are not yet out.`)}
+ // POS
+ {const P_=E.pos,ks=Object.keys(P_).filter(k=>k!=='Saudi Arabia').sort((a,b)=>P_[b].yoy-P_[a].yoy),rows=ks.map(k=>[k,P_[k].yoy,k==='Riyadh'?'hl':'']);rows.push(['Saudi Arabia',P_['Saudi Arabia'].yoy,'tot']);
+  const el=$('#ec-pos');el.innerHTML=bars(rows,{fmt:v=>sg(v)});const sh=P_.Riyadh.b/P_['Saudi Arabia'].b*100,dn=ks.filter(k=>P_[k].yoy<0);
+  tkSet(el,`Card spending across Saudi Arabia was ${P_['Saudi Arabia'].yoy>=0?'up':'down'} ${Math.abs(P_['Saudi Arabia'].yoy).toFixed(1)}% on the same weeks a year earlier. Riyadh city alone took ${sh.toFixed(0)}% of all card spending (SAR ${P_.Riyadh.b.toFixed(1)} bn in 4 weeks) and grew ${sg(P_.Riyadh.yoy)}; ${ks[0]} and ${ks[1]} grew fastest, while ${dn.length} of the ${ks.length} cities shown spent less (smaller cities swing more from week to week). Card payments cover shops, restaurants, fuel and services, so this is the best weekly read on retail demand.`)}
+ // GOSI
+ {const G=E.gosi,X=G.q,ins=a=>a,el=$('#ec-gosi');
+  line(el,X.map(q=>q.replace(' 20',' ')),['Riyadh','Eastern','Makkah'].map(r=>({n:r==='Eastern'?'Eastern':r,c:ECC[r],w:2.6,v:ins(G[r])})),{fmt:v=>v.toFixed(1),min:0});
+  const y=r=>(G[r][3]/G[r][0]-1)*100;tkSet(el,`Workers insured in Riyadh Region rose about ${y('Riyadh').toFixed(0)}% in a year (end-2024 to end-2025), far faster than Eastern Province (${sg(y('Eastern'),0)}) and Makkah (${sg(y('Makkah'),0)}). Half of all insured jobs in the Kingdom are now in Riyadh Region, which supports office and housing demand there. The chart skips Q2 2025, which was not published in this form.`)}
+ // jobs growth Q4 2023 -> Q2 2026 (2.5 years)
+ {const rows=Object.keys(E.jobs26).map(r=>[ecN(r),cagr(E.jobs23[r][1],E.jobs26[r],2.5),r==='Riyadh'?'hl':'']).sort((a,b)=>b[1]-a[1]),el=$('#ec-jg');
+  el.innerHTML=bars(rows,{fmt:v=>sg(v)+' a year'});tkSet(el,`Registered jobs in ${rows[0][0]} grew about ${rows[0][1].toFixed(0)}% a year between end-2023 and mid-2026 (from ${(E.jobs23.Riyadh[1]/1e6).toFixed(1)} to ${(E.jobs26.Riyadh/1e6).toFixed(1)} million), more than twice the pace of ${rows[1][0]}. Counts are workers registered with GOSI or the civil service.`)}
+ // workers stack
+ {const rows=E.R.map(r=>[r==='Eastern'?'Eastern Province':r,[E.jobs23[r][0],E.jobs23[r][1]-E.jobs23[r][0]],E.jobs23[r][0]/E.jobs23[r][1]]),el=$('#ec-wk');
+  el.innerHTML=stackBars(rows.map(r=>[r[0],r[1]]),['Saudis','Expatriates'],['var(--c2)','var(--c4)'],v=>v>=1e6?(v/1e6).toFixed(2)+' mn':f0(v/1e3)+'k');
+  const s=[...rows].sort((a,b)=>b[2]-a[2]);tkSet(el,`Riyadh Region had ${(E.jobs23.Riyadh[1]/1e6).toFixed(1)} million registered workers, ${(rows[0][2]*100).toFixed(0)}% of them Saudi. The Saudi share is highest in ${s[0][0]} (${(s[0][2]*100).toFixed(0)}%) and lowest in ${s[s.length-1][0]} (${(s[s.length-1][2]*100).toFixed(0)}%), which shapes the mix of family homes versus worker housing.`)}
+ // unemployment
+ {const U=E.unemp,rows=Object.keys(U).map(r=>[r==='Eastern'?'Eastern Province':r,U[r][0],U[r][1]]),el=$('#ec-un');
+  el.innerHTML=pairBars(rows,['Q3 2022','Q2 2026'],v=>v.toFixed(1)+'%');const up=rows.filter(r=>r[2]>r[1]).map(r=>r[0]);
+  tkSet(el,`Saudi unemployment in Riyadh Region fell from ${U.Riyadh[0]}% to ${U.Riyadh[1]}%, the lowest of these regions${up.length?`; it edged up in ${up.join(' and ')}`:''}. Lower unemployment means more households able to rent or buy.`)}
+ ecInc_();
+ // spending mix
+ {const keys=E.mixk,cols=['var(--c1)','var(--c3)','var(--c4)','var(--c2)','#c46fa0'],rows=[...E.R.map(r=>[r==='Eastern'?'Eastern Province':r,E.mix[r]]).sort((a,b)=>b[1].reduce((x,y)=>x+y)-a[1].reduce((x,y)=>x+y)),['Saudi Arabia',E.mix['Saudi Arabia']]],el=$('#ec-mix');
+  el.innerHTML=stackBars(rows,keys,cols,v=>f0(v));const m=E.mix.Riyadh,t=m.reduce((a,b)=>a+b),n=E.mix['Saudi Arabia'],nt=n.reduce((a,b)=>a+b);
+  tkSet(el,`A Riyadh household spends about SAR ${f0(t)} a month in cash and card, ${sg((t/nt-1)*100,0)} vs the national average. Shopping (food, clothes, furniture) takes ${(m[0]/t*100).toFixed(0)}% and housing and utilities ${(m[1]/t*100).toFixed(0)}%. The rent figure counts only rent actually paid, so owner-occupiers lower it.`)}
+}
 
 /* PAID */
 R.paid=()=>head('PAID','Paid terminals and research','What each vendor is best for, and the latest free broker reports.')+`<div class="grid">${P('Vendor directory',`<div class="cards">${PAIDV.map(v=>`<div class="card"><h3>${v[0]}</h3><div><b>Best for:</b> ${v[1]}</div><div class="meta">Coverage: ${v[2]}</div><div class="meta">Users: ${v[3]}</div><div class="meta">Paid</div><a href="${v[4]}" target="_blank" rel="noopener">Website</a></div>`).join('')}</div>`)}
@@ -1228,7 +1310,9 @@ function post(v){
  if(v==='memo'){$('#mm-pdf').onclick=e=>memoPDF(e.target);const go=()=>{$('#mm-out').innerHTML=memoHTML()};$('#mm-go').onclick=go;go();store.set('aq-memodone',1);if(DL)$('#mm-dl').hidden=false;$('#mm-copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#mm-out').innerText);e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}};
   $('#mm-dl').onclick=()=>{if(DL)DL.save({filename:'ic-memo.html',data:new Blob(['<!DOCTYPE html><meta charset="utf-8"><title>IC memo</title><style>body{font:14px/1.5 Arial;max-width:760px;margin:32px auto;color:#222}table{border-collapse:collapse}td{border-bottom:1px solid #ddd;padding:4px 12px 4px 0}h2{margin-bottom:0}.mut{color:#666}</style>'+$('#mm-out').innerHTML],{type:'text/html'})}).catch(()=>{})}}
  if(v==='watch'){$('#wl-c').onchange=e=>{if(e.target.value){WL.cities.push(e.target.value);store.set('aq-watch',WL);route()}};$('#main').onclick=(e=>{const c=e.target.closest('[data-wrc]');if(c){WL.cities=WL.cities.filter(x=>x!==c.dataset.wrc);store.set('aq-watch',WL);route()}const d=e.target.closest('[data-wrd]');if(d){const[cn,ar]=d.dataset.wrd.split('|');WL.dists=WL.dists.filter(x=>!(x[0]===cn&&x[1]===ar));store.set('aq-watch',WL);route()}})}
- if(v==='macro'){const go=()=>{const T_=OV.repi.Total||[],Rr=OV.repi.Riyadh||[],X=[...new Set([...T_,...Rr].map(x=>x[0]))].sort(),mT=Object.fromEntries(T_.map(x=>[x[0],x[2]])),mR=Object.fromEntries(Rr.map(x=>[x[0],x[2]]));line($('#mc-repi'),X.map(ql),[{n:'Saudi Arabia',v:X.map(q=>mT[q]??null),c:'var(--ink)',w:2.6},{n:'Riyadh Region',v:X.map(q=>mR[q]??null),c:'var(--acc)',w:2.6}],{fmt:v=>(v>=0?'+':'')+v.toFixed(0)+'%'});{const q=[...X].reverse().find(q=>mT[q]!=null&&mR[q]!=null);if(q)tkSet($('#mc-repi'),`In ${ql(q)}, property prices were ${mR[q]>=0?'up':'down'} ${Math.abs(mR[q]).toFixed(1)}% in Riyadh Region and ${mT[q]>=0?'up':'down'} ${Math.abs(mT[q]).toFixed(1)}% across Saudi Arabia, compared with a year earlier.`)}};if(OV)go();else fetch('ov.json').then(r=>r.json()).then(j=>{OV=j;go()}).catch(()=>{})}
+ if(v==='macro'){const go=()=>{const T_=OV.repi.Total||[],Rr=OV.repi.Riyadh||[],X=[...new Set([...T_,...Rr].map(x=>x[0]))].sort(),mT=Object.fromEntries(T_.map(x=>[x[0],x[2]])),mR=Object.fromEntries(Rr.map(x=>[x[0],x[2]]));line($('#mc-repi'),X.map(ql),[{n:'Saudi Arabia',v:X.map(q=>mT[q]??null),c:'var(--ink)',w:2.6},{n:'Riyadh Region',v:X.map(q=>mR[q]??null),c:'var(--acc)',w:2.6}],{fmt:v=>(v>=0?'+':'')+v.toFixed(0)+'%'});{const q=[...X].reverse().find(q=>mT[q]!=null&&mR[q]!=null);if(q)tkSet($('#mc-repi'),`In ${ql(q)}, property prices were ${mR[q]>=0?'up':'down'} ${Math.abs(mR[q]).toFixed(1)}% in Riyadh Region and ${mT[q]>=0?'up':'down'} ${Math.abs(mT[q]).toFixed(1)}% across Saudi Arabia, compared with a year earlier.`)}};if(OV)go();else fetch('ov.json').then(r=>r.json()).then(j=>{OV=j;go()}).catch(()=>{});
+  const ec=()=>{if(!$('#ec-pop'))return;ecDraw();$('#ec-popseg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ecM=b.dataset.m;ecPop()};$('#ec-chips').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;if(ecSel.has(r)){if(ecSel.size>1)ecSel.delete(r)}else ecSel.add(r);ecPop()};$('#ec-incseg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ecInc=b.dataset.m;ecInc_()}};
+  if(EC)ec();else fetch('econ.json').then(r=>r.json()).then(j=>{EC=j;ec()}).catch(()=>{const l=$('#ec-load');if(l)l.textContent='Regional data could not be loaded. Please refresh the page.'})}
  if(v==='cost'){line($('#co-tr'),['2019','2020','2021','2022','2023','2024','2025','2026'],[{n:'Average, all types',v:['2019','2020','2021','2022','2023','2024','2025','2026'].map(y=>CCOST.avg[y]??null),c:'var(--acc)',w:3},{n:'Apartments',v:['2019','2020','2021','2022','2023','2024','2025','2026'].map(y=>CCOST.apt[y]??null),c:'var(--c2)'},{n:'Prime offices',v:['2019','2020','2021','2022','2023','2024','2025','2026'].map(y=>CCOST.off[y]??null),c:'var(--c3)'}],{r:110})}
  if(v==='city'){drawT('t-city');showDL();mapDraw();$('#mp-m').onchange=e=>{mapM=e.target.value;mapDraw()};const cs2=$('#citySel2');if(cs2)cs2.onchange=()=>setCity(cs2.value);$('#main').onclick=(e=>{const z=e.target.closest('.dz');if(z){tx.dist=z.dataset.ar;location.hash='txn'}});$('#main').onmouseover=(e=>{const z=e.target.closest('.dz');if(z)$('#mp-info').textContent=z.querySelector('title').textContent})}
  if(v==='map'){mapDraw();$('#mp-m').onchange=e=>{mapM=e.target.value;mapDraw()};const cs2=$('#citySel2');if(cs2)cs2.onchange=()=>setCity(cs2.value);$('#main').onclick=(e=>{const z=e.target.closest('.dz');if(z){tx.dist=z.dataset.ar;location.hash='txn'}});$('#main').onmouseover=(e=>{const z=e.target.closest('.dz');if(z)$('#mp-info').textContent=z.querySelector('title').textContent})}
