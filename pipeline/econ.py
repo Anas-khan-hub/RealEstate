@@ -1,6 +1,6 @@
 # Builds econ.json for the Economy page. Hand-entered figures come from the public sources named in "src".
 import gzip,csv,json,sys
-HIES=sys.argv[1]; OUT=sys.argv[2:]
+HIES=sys.argv[1]; CENSUS=sys.argv[2]; OUT=sys.argv[3:]
 R=['Riyadh','Makkah','Eastern','Madinah','Asir','Jazan','Qassim','Tabuk','Hail','Al-Jouf','Najran','Northern Borders','Al-Baha']
 popraw={ # GASTAT census 2022 backcast, 2010..2022 (via GLMM)
 'Riyadh':'6,224,033 6,551,735 6,867,853 7,294,753 7,489,799 7,933,711 8,271,126 8,275,538 8,030,674 7,979,262 8,422,408 8,175,378 8,591,748',
@@ -71,7 +71,16 @@ GRP={'Shops (food, clothes, furniture)':['Food and beverages','Clothing and foot
  'Other services':['Education services','Health','Information and communication','Insurance and financial services','Personal care, social protection and miscellaneous goods and services','Recreation, sport and culture']}
 mixg={g:[sum(m.get(c,0) for c in cs) for cs in GRP.values()] for g,m in mix.items()}
 for g in list(inc)+list(mixg): assert g in inc and g in mixg and 'hh' in inc[g], g
-out={'R':R,'years':list(range(2010,2023)),'pop':pop,'p24':p24,'jobs23':jobs23,'jobs26':jobs26,'gosi':gosi,'unemp':unemp,'pos':posout,'inc':inc,'mixk':list(GRP),'mix':mixg,
+
+# Census 2022 households by region (GASTAT), with average household size (10+ counted as 11)
+AR={'الرياض':'Riyadh','مكة المكرمة':'Makkah','المنطقة الشرقية':'Eastern','المدينة المنورة':'Madinah','عسير':'Asir','جازان':'Jazan','القصيم':'Qassim','تبوك':'Tabuk','حائل':'Hail','الجوف':'Al-Jouf','نجران':'Najran','الحدود الشمالية':'Northern Borders','الباحة':'Al-Baha'}
+hh={}
+for x in csv.DictReader(open(CENSUS,encoding='utf-8-sig')):
+  g=AR[x['المنطقة']];n=int(x['الأسر']);sz=11 if x['حجم السكن']=='10+' else int(x['حجم السكن']);v=hh.setdefault(g,[0,0,0]);v[0]+=n;v[1]+=n*sz
+  if x['الجنسية']=='سعودي':v[2]+=n
+T=[sum(v[i] for v in hh.values()) for i in range(3)];hh['Saudi Arabia']=T
+hh={g:[v[0],round(v[1]/v[0],2),v[2]] for g,v in hh.items()}
+out={'hh':hh,'R':R,'years':list(range(2010,2023)),'pop':pop,'p24':p24,'jobs23':jobs23,'jobs26':jobs26,'gosi':gosi,'unemp':unemp,'pos':posout,'inc':inc,'mixk':list(GRP),'mix':mixg,
  'natinc':[['2013',10723],['2018',11984],['2023',11839]]}
 for o in OUT: json.dump(out,open(o,'w'),separators=(',',':'))
 print(json.dumps(posout)[:900]);print(inc['Riyadh'],mixg['Riyadh'],inc['Saudi Arabia'])
